@@ -73,9 +73,7 @@ export default class DiscussionModal extends Modal<IDiscussionModalAttrs> {
     // username() on it to fill `{username}`. Handing it an already-rendered
     // name makes it call displayName() on a vnode, which throws from inside
     // the modal's own render and leaves the modal stuck on a spinner.
-    return app.translator.trans('ernestdefoe-cascade.forum.modal.title', {
-      user: this.discussion.user(),
-    });
+    return app.translator.trans('ernestdefoe-cascade.forum.modal.title', { user: this.discussion.user() }); // standards-ok: string expects {username}; user is a User model, as core passes it
   }
 
   content() {
