@@ -47,11 +47,16 @@
 // author line vertically and drops the body out of view entirely. The column
 // has to keep its place in the grid and simply not paint — which, at 0px wide,
 // is what clipping its overflow does.
-.DiscussionPage .Post-side {
+//
+// The profile's Posts tab renders the same core post markup, so it needs the
+// same two rules, or its 64px side avatar spills over every post's first lines.
+.DiscussionPage .Post-side,
+.PostsUserPage .Post-side {
   overflow: hidden;
 }
 
-.DiscussionPage .PostUser-name > a > .Avatar {
+.DiscussionPage .PostUser-name > a > .Avatar,
+.PostsUserPage .PostUser-name > a > .Avatar {
   display: inline-flex;
   width: var(--cs-avatar-sm);
   height: var(--cs-avatar-sm);
@@ -66,7 +71,50 @@
 
 // The reply box at the foot of the stream mirrors the feed composer, so the
 // same affordance means the same thing in both places.
+//
+// The placeholder sits inside a `.PostStream-item`, which is already the card,
+// so it fills that card rather than drawing a second one. Core pulls it 50px
+// down and, from tablet up, one post-padding to the left with a 104px minimum
+// height, all to line it up with a 64px avatar column Cascade does not have.
+// That left the box hanging below the card's top and past its left edge.
 .DiscussionPage .ReplyPlaceholder {
-  .cs-surface();
+  margin: 0;
+  width: 100%;
+  min-height: 0;
   padding: 12px 16px;
+}
+
+// On phones core runs every stream item edge to edge with `margin: 0 -15px`,
+// but only items followed by another item (`:has(+ .PostStream-item)`), so the
+// reply card, always last, came out 30px narrower than the posts above it.
+@media @phone {
+  .DiscussionPage .PostStream-item:has(> .ReplyPlaceholder) {
+    margin-inline: -15px;
+  }
+}
+
+// Group badges. From tablet up, core floats them in a 64px box beside the
+// gutter avatar. With the gutter collapsed that box lands in the author line
+// and pushes the avatar and name of anyone with a group badge ~70px to the
+// right of everyone without one. Pin them to the inline avatar's corner
+// instead, the way core does on phones, so every name starts at the same x.
+@media @tablet-up {
+  .DiscussionPage .PostUser,
+  .PostsUserPage .PostUser {
+    position: relative;
+  }
+
+  .DiscussionPage .PostUser-badges,
+  .PostsUserPage .PostUser-badges {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    float: none;
+    width: auto;
+    margin: 0;
+
+    .Badge {
+      .Badge--size(18px);
+    }
+  }
 }
