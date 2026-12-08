@@ -118,3 +118,19 @@
     }
   }
 }
+
+// Links inside post content in dark mode. Core sets ONE `--link-color` for both
+// schemes (the forum's primary colour, saturated 10%), so on Cascade's dark
+// cards a typical primary like #426799 measures 2.76:1. Pull it toward the dark
+// theme's text colour instead: 40% primary keeps the forum's hue, and 60% of
+// `--text-color` keeps it at 4.5:1 or better on every dark surface, even when
+// the admin picks a primary as dark as black. Overriding the variable on the
+// content regions (not `a` itself) lets core's own `a`, underline and mention
+// rules pick it up unchanged.
+[data-theme^='dark'] {
+  .Post-body,
+  .Cascade-body,
+  .Cascade-reply-body {
+    --link-color: color-mix(in srgb, var(--primary-color) 40%, var(--text-color));
+  }
+}
