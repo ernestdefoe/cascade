@@ -577,9 +577,22 @@
 // that text keeps its old contrast colour, unreadable, and a plain `color`
 // override cannot beat the inner !important. A preset that ever wants outlined
 // tags must set the --tag-color custom property too.
+//
+// 🚨 The radius must out-rank flarum/tags. It joins a discussion's tags into
+// one bar: `.TagsLabel .TagLabel` squares every corner, then `:first-child`
+// and `:last-child` (0,3,0) round only the outer ends. At (0,2,0) Cascade lost
+// to those two, so in a row of tags the middle ones were pills and the ends
+// were half-rounded, and a lone tag (both first and last) was a plain 4px
+// rectangle. `:nth-child(n)` matches every tag and lifts this to (0,4,0)
+// without !important or relying on load order.
 .DiscussionListItem .TagLabel {
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 600;
   padding: 2px 9px;
 }
+
+.DiscussionListItem .TagsLabel .TagLabel:nth-child(n) {
+  border-radius: 999px;
+}
+
