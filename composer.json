@@ -24,8 +24,7 @@
     "require": {
         "php": "^8.3",
         "flarum/core": "^2.0",
-        "s9e/text-formatter": "^2.0",
-        "fof/reactions": "^2.0@beta"
+        "s9e/text-formatter": "^2.0"
     },
     "suggest": {
         "flarum/tags": "Tag chips on every feed row, the tag list in the left rail, and the Trending widget. Cascade styles them but does not require them.",
@@ -33,7 +32,8 @@
         "flarum/realtime": "Live typing indicators inside the conversation modal, and the new-discussions pill in place of core's 'N updates available' banner. Cascade supplies the state and subscription the modal needs; without this extension neither appears.",
         "fof/upload": "Image attachments are what the feed's media grid renders. Without it, only images embedded in post markdown are picked up.",
         "fof/forum-widgets-core": "Cascade adopts its side-section widgets into the right rail instead of adding a fourth column.",
-        "ernestdefoe/hashtags": "Fills the hashtag cloud widget in the right rail."
+        "ernestdefoe/hashtags": "Fills the hashtag cloud widget in the right rail.",
+        "fof/reactions": "The reaction control on each feed row. Cascade ships no reactions of its own; without it a row shows Reply and Share only."
     },
     "autoload": {
         "psr-4": {
@@ -60,11 +60,13 @@
                 "flarum/realtime",
                 "fof/upload",
                 "fof/forum-widgets-core",
-                "ernestdefoe/hashtags"
+                "ernestdefoe/hashtags",
+                "fof/reactions"
             ]
         }
     },
     "require-dev": {
+        "fof/reactions": "^2.0@beta",
         "flarum/phpstan": "^2.0",
         "flarum/tags": "^2.0",
         "flarum/testing": "^2.0"
