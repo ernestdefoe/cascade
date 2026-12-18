@@ -10,14 +10,43 @@
 .UserPage .Hero.UserHero {
   padding: 0;
   border-radius: var(--cs-radius);
-  overflow: hidden;
 }
 
+// No overflow: hidden on the hero: it clipped the controls dropdown (MissGamerz).
+// The hero's own background (a cover image too) already follows its rounded
+// corners; the darkening layer core draws inside it takes them from the hero.
+.UserPage .Hero.UserHero > .darkenBackground {
+  border-radius: inherit;
+}
+
+// Avatar beside the name. Any row another extension adds to the card (Social
+// Groups' groups and primary-group picker) goes under the name, in the same
+// column, so a sparse card and a tall one keep the avatar in the same place.
 .UserPage .UserCard-profile {
-  display: flex;
-  align-items: flex-end;
-  gap: 16px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 16px;
   padding: 16px;
+
+  > :not(.UserCard-avatar) {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  @media @phone {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+
+    > :not(.UserCard-avatar) {
+      grid-column: 1;
+    }
+
+    > .UserCard-avatar {
+      margin: 0;
+    }
+  }
 }
 
 .UserPage .UserCard-identity h2 {
