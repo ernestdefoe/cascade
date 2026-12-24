@@ -167,8 +167,16 @@
     padding-bottom: 0;
   }
 
+  // The home bar of an installed app on an iPhone sits over the bottom edge.
   .Cascade-modal-footer {
     border-radius: 0;
+    padding-bottom: ~"max(14px, env(safe-area-inset-bottom))";
+  }
+
+  // Core centres the title in the top bar with its line height; the balanced
+  // headline above sets its own, which lifted the title above the close button.
+  .Cascade-modal .Modal-header h3 {
+    line-height: var(--header-height-phone);
   }
 
   // A swipe on the header has no scroller of its own to stop at, so it would
