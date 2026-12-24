@@ -141,8 +141,39 @@
   z-index: 1;
 }
 
+// On a phone core turns the modal into a full screen sheet that scrolls as a
+// whole inside .ModalManager. Our body is a scroll container with
+// `overscroll-behavior: contain`, and Chrome applies that even when the
+// container has nothing to scroll, so a swipe that starts on the post went
+// nowhere (Nikol1, Discuss). The sheet is one screen tall here instead and
+// the body scrolls inside it, as on a desktop: the title, the close button
+// and the Reply footer stay in place, and the footer stops under the last
+// reply rather than covering it.
 @media @phone {
+  .Cascade-modal .Modal-content {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    min-height: 0;
+    border-radius: 0;
+  }
+
+  // No bottom padding and square corners: the footer sits on the screen's
+  // edge, and anything left there showed the scrolling replies through.
   .Cascade-modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
     max-height: none;
+    padding-bottom: 0;
+  }
+
+  .Cascade-modal-footer {
+    border-radius: 0;
+  }
+
+  // A swipe on the header has no scroller of its own to stop at, so it would
+  // run on to the page behind the sheet.
+  .ModalManager:has(> .Cascade-modal) {
+    overscroll-behavior: contain;
   }
 }
