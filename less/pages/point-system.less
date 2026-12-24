@@ -1,0 +1,88 @@
+// ============================================================================
+// ramon/point-system (Points, avatar frames, titles, post highlights)
+//
+// Every rule here names one of its classes, so a forum without it has nothing
+// new to match. Its layout assumes core's 64px avatar column; Cascade has none
+// (see discussion.less), so the pieces it puts in that column move into the
+// author line, next to the small inline avatar.
+// ============================================================================
+
+// A frame wraps the avatar: the wrapper takes the avatar's classes (so it gets
+// Cascade's 32px inline size) and the real picture moves inside it as a second
+// `.Post-avatar`, which core hides in the post header from tablet up. Without
+// this the framed member's author line showed an empty ring.
+.DiscussionPage .PostUser-name .ps-avatar-deco-wrap > .Avatar,
+.PostsUserPage .PostUser-name .ps-avatar-deco-wrap > .Avatar {
+  display: inline-flex;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  font-size: inherit;
+}
+
+// The member's title is drawn twice: once under the side avatar (which Cascade
+// clips) and once in the author line, which Point System shows only on phones,
+// as a block on its own line (that pushed the post's date to a third line).
+// Cascade has no side column at any width, so the author-line copy shows at
+// every width, inline beside the name, wrapping only when the line is full.
+.DiscussionPage .PointSystemUserTitle--inHeader,
+.PostsUserPage .PointSystemUserTitle--inHeader {
+  display: inline-block;
+  margin: 0;
+  margin-inline-start: 8px;
+}
+
+// A post highlight is an outline (or a glow) on `.CommentPost`. In Cascade the
+// card is the `.PostStream-item` around it, so the outline drew a second, inner
+// box that touched the avatar on one side. Move the card's padding into the
+// highlighted post so its outline runs along the card's own edge. Point System
+// forces its own padding with !important, up to (0,5,0) on the first post;
+// `:nth-child(n)` lifts these to (0,6,0) so the order the files load in does
+// not matter.
+.DiscussionPage .PostStream > .PostStream-item:nth-child(n):has(> .CommentPost[class*="ps-posthl-"]) {
+  padding: 0;
+}
+
+.DiscussionPage .PostStream > .PostStream-item:nth-child(n) > .CommentPost[class*="ps-posthl-"] {
+  padding: var(--cs-row-pad-y) var(--cs-row-pad-x) !important;
+  border-radius: var(--cs-radius);
+  outline-offset: -2px !important;
+}
+
+// The profile's Posts tab has no card around each post, and Cascade removes
+// core's avatar gutter, so the same outline touched the avatar and the text on
+// one side only. Even padding inside it there. (0,3,0) beats Point System's
+// (0,2,0) !important padding; its first-post rule only matches `.PostStream`.
+.PostsUserPage .CommentPost[class*="ps-posthl-"] {
+  padding: var(--cs-row-pad-y) var(--cs-row-pad-x) !important;
+  border-radius: var(--cs-radius);
+}
+
+// The points pill and the title print their colour (the primary colour, or the
+// title's own) straight onto the card; on Cascade's dark cards that measured
+// 2.55:1 and 2.44:1. In dark mode keep the hue but pull it toward the text
+// colour, as Cascade does for links (discussion.less).
+[data-theme^='dark'] {
+  .DiscussionPage,
+  .PostsUserPage {
+    .PointSystemPostBadge {
+      color: color-mix(in srgb, var(--primary-color) 40%, var(--text-color));
+    }
+
+    .PointSystemUserTitle--inHeader {
+      color: color-mix(in srgb, var(--ps-title-color, var(--primary-color)) 40%, var(--text-color));
+    }
+  }
+}
+
+// The profile's Posts tab has no card, so in light mode the same colours sit on
+// the grey page ground and measured 4.42:1. Darken them a little there.
+:root:not([data-theme^='dark']) .PostsUserPage {
+  .PointSystemPostBadge {
+    color: color-mix(in srgb, var(--primary-color) 80%, var(--text-color));
+  }
+
+  .PointSystemUserTitle--inHeader {
+    color: color-mix(in srgb, var(--ps-title-color, var(--primary-color)) 80%, var(--text-color));
+  }
+}

@@ -50,9 +50,14 @@
 //
 // The profile's Posts tab renders the same core post markup, so it needs the
 // same two rules, or its 64px side avatar spills over every post's first lines.
+//
+// `!important` because other extensions open the column back up:
+// ramon/point-system sets `.Post-side { overflow: visible !important }` so its
+// title can hang below the 64px avatar, and with Cascade's 0px column that put
+// the big picture back over every post, beside the small one.
 .DiscussionPage .Post-side,
 .PostsUserPage .Post-side {
-  overflow: hidden;
+  overflow: hidden !important;
 }
 
 .DiscussionPage .PostUser-name > a > .Avatar,
